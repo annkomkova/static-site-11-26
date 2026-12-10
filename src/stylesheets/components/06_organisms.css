@@ -36,15 +36,18 @@
   padding: 60px var(--gap) var(--gap);
   background-color: var(--c-pink);
   color: var(--c-green);
-  clip-path: circle(0 at calc(100% - var(--gap)) - 24px) 40px;
+  clip-path: circle(0 at calc(100% - 24px));
   visibility: hidden;
-  transition: clip-path 0.9s ease-in-out;
+  /* transition: clip-path 0.9s ease-in-out; */
   inset: 0;
+  transition:
+    visibility 0.9s ease-in-out,
+    clip-path 2s ease-in-out;
 }
 .O_menu--open {
-  clip-path: circle(150% at calc(100% - var(--gap)) - 24px) 40px;
+  clip-path: circle(550% at calc(100% - 24px));
   visibility: visible;
-  transition: all 0.9s ease-in-out;
+  /* transition: all 0.9s ease-in-out; */
 }
 .O_menu__nav {
   display: flex;
@@ -112,4 +115,28 @@
 .O_footer {
   overflow: hidden;
   padding: clamp(96rem, 8vw, 128rem) var(--gap) var(--gap);
+}
+
+@media screen and (max-width: 779px) {
+  .O_hero {
+    justify-content: center;
+    gap: 20rem;
+  }
+  .O_card__link {
+    grid-template-columns: auto;
+    margin: 100rem 0;
+  }
+  .O_section {
+    margin: 100rem 0;
+  }
+  .O_form__grid {
+    flex-direction: column;
+  }
+  .O_form__grid > * {
+    width: 100%;
+    padding: max(46px, min(7vw, 180px)) 0;
+  }
+  .O_header {
+    display: none;
+  }
 }

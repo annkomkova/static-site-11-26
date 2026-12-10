@@ -7,49 +7,50 @@ highlightWords()
 countNumbers()
 mouseMoveCard()
 changeTheme()
+showPreview()
 
 // анимация бургерного меню
 function burgerMenu() {
-  let burger = document.querySelector('.A_header__burger')
-  let menu = document.querySelector('.O_menu')
-  let header = document.querySelector('.O_header')
-  let links = document.querySelectorAll('.menu__link')
+  let burger = document.querySelector(".A_header__burger")
+  let menu = document.querySelector(".O_menu")
+  let header = document.querySelector(".O_header")
+  let links = document.querySelectorAll(".menu__link")
 
-  burger.addEventListener('click', () => {
-    burger.classList.toggle('burger--open')
-    menu.classList.toggle('O_menu--open')
-    header.classList.toggle('O_header--menu')
-    document.body.classList.toggle('page--locked')
+  burger.addEventListener("click", () => {
+    burger.classList.toggle("burger--open")
+    menu.classList.toggle("O_menu--open")
+    header.classList.toggle("O_header--menu")
+    document.body.classList.toggle("page--locked")
   })
 
   links.forEach((link) => {
-    link.addEventListener('click', () => {
-      burger.classList.remove('burger--open')
-      menu.classList.remove('O_menu--open')
-      header.classList.remove('O_header--menu')
-      document.body.classList.remove('page--locked')
+    link.addEventListener("click", () => {
+      burger.classList.remove("burger--open")
+      menu.classList.remove("O_menu--open")
+      header.classList.remove("O_header--menu")
+      document.body.classList.remove("page--locked")
     })
   })
 }
 
 // анимация букв у текста в hero
 function splitText() {
-  let elements = document.querySelectorAll('.split')
+  let elements = document.querySelectorAll(".split")
 
   elements.forEach((el) => {
-    let words = el.innerText.split(' ')
-    let html = ''
+    let words = el.innerText.split(" ")
+    let html = ""
     let index = 0
     let delay = 0
 
-    if (el.classList.contains('split--delay')) {
+    if (el.classList.contains("split--delay")) {
       delay = 300
     }
 
     words.forEach((word) => {
       html += '<span class="split__word">'
 
-      if (el.classList.contains('split--chars')) {
+      if (el.classList.contains("split--chars")) {
         for (let i = 0; i < word.length; i++) {
           html += `<span class="split__item" style="transition-delay: ${delay + index * 45}ms">${word[i]}</span>`
           index++
@@ -59,7 +60,7 @@ function splitText() {
         index++
       }
 
-      html += '</span>'
+      html += "</span>"
     })
 
     el.innerHTML = html
@@ -68,22 +69,22 @@ function splitText() {
 
 // анимация состояний верхенего меню, возникновение и исчезание
 function headerScroll() {
-  let header = document.querySelector('.O_header')
+  let header = document.querySelector(".O_header")
   let lastScroll = 0
 
-  window.addEventListener('scroll', () => {
+  window.addEventListener("scroll", () => {
     let scroll = window.scrollY
 
     if (scroll > 20) {
-      header.classList.add('O_header--scrolled')
+      header.classList.add("O_header--scrolled")
     } else {
-      header.classList.remove('O_header--scrolled')
+      header.classList.remove("O_header--scrolled")
     }
 
     if (scroll > 160 && scroll > lastScroll) {
-      header.classList.add('O_header--hidden')
+      header.classList.add("O_header--hidden")
     } else {
-      header.classList.remove('O_header--hidden')
+      header.classList.remove("O_header--hidden")
     }
 
     lastScroll = scroll
@@ -92,9 +93,9 @@ function headerScroll() {
 
 //анимация бегущих строк
 function moveMarquee() {
-  const marquee = document.querySelector('.O_marquee')
-  const rows = marquee.querySelectorAll('.C_marquee__row')
-  const tracks = marquee.querySelectorAll('.A_marquee__track')
+  const marquee = document.querySelector(".O_marquee")
+  const rows = marquee.querySelectorAll(".C_marquee__row")
+  const tracks = marquee.querySelectorAll(".A_marquee__track")
 
   let position = 0
   let direction = -1
@@ -102,7 +103,7 @@ function moveMarquee() {
   let lastScroll = window.scrollY
   let timer
 
-  window.addEventListener('scroll', () => {
+  window.addEventListener("scroll", () => {
     let delta = window.scrollY - lastScroll
     lastScroll = window.scrollY
 
@@ -136,7 +137,7 @@ function moveMarquee() {
     }
 
     rows.forEach((row) => {
-      let tracks = row.querySelectorAll('.A_marquee__track')
+      let tracks = row.querySelectorAll(".A_marquee__track")
       let x = position
 
       if (row.dataset.rowReverse) {
@@ -152,12 +153,12 @@ function moveMarquee() {
 
 //заливка слов при скролле
 function highlightWords() {
-  let lead = document.querySelector('.A_about__lead')
-  let words = lead.innerText.split(' ')
+  let lead = document.querySelector(".A_about__lead")
+  let words = lead.innerText.split(" ")
   let html = ``
 
   words.forEach((word) => {
-    if (word.toLowerCase().includes('цветоч')) {
+    if (word.toLowerCase().includes("цветоч")) {
       html += `<span class="Q_about__word Q_about__word--accent">${word}</span> `
     } else {
       html += `<span class="Q_about__word">${word}</span> `
@@ -166,9 +167,9 @@ function highlightWords() {
 
   lead.innerHTML = html
 
-  let spans = lead.querySelectorAll('.Q_about__word')
+  let spans = lead.querySelectorAll(".Q_about__word")
 
-  window.addEventListener('scroll', () => {
+  window.addEventListener("scroll", () => {
     let rect = lead.getBoundingClientRect()
     let progress =
       (window.innerHeight * 0.85 - rect.top) /
@@ -179,9 +180,9 @@ function highlightWords() {
 
     spans.forEach((span, index) => {
       if (index < activeCount) {
-        span.classList.add('Q_about__word--active')
+        span.classList.add("Q_about__word--active")
       } else {
-        span.classList.remove('Q_about__word--active')
+        span.classList.remove("Q_about__word--active")
       }
     })
   })
@@ -189,14 +190,14 @@ function highlightWords() {
 
 //крутим счётчики на карточках
 function countNumbers() {
-  let numbers = document.querySelectorAll('.about__number')
+  let numbers = document.querySelectorAll(".about__number")
 
   numbers.forEach((number) => {
     let target = parseInt(number.innerText)
     let started = false
     number.innerText = 0
 
-    window.addEventListener('scroll', () => {
+    window.addEventListener("scroll", () => {
       let rect = number.getBoundingClientRect()
       console.log(window.scrollY)
 
@@ -224,10 +225,10 @@ function countNumbers() {
 
 // 3д движение карточки за мышкой
 function mouseMoveCard() {
-  let link = document.querySelector('.O_card__link')
-  let media = link.querySelector('.W_card__media')
+  let link = document.querySelector(".O_card__link")
+  let media = link.querySelector(".W_card__media")
 
-  link.addEventListener('mousemove', (event) => {
+  link.addEventListener("mousemove", (event) => {
     let rect = media.getBoundingClientRect()
 
     let x = (event.clientX - rect.left) / rect.width - 0.5
@@ -236,50 +237,50 @@ function mouseMoveCard() {
     media.style.transform = `perspective(1000px) rotateX(${-y * 10}deg) rotateY(${x * 10}deg)`
   })
 
-  link.addEventListener('mouseleave', () => {
-    media.style.transform = ''
+  link.addEventListener("mouseleave", () => {
+    media.style.transform = ""
   })
 }
 
 //анимация пятна-превью за движением курсора
 function showPreview() {
-  let preview = document.querySelector('.A_preview')
-  let items = document.querySelectorAll('.M_soon__item')
-  let colors = ['pink', 'liliac', 'lime', 'peach']
+  let preview = document.querySelector(".A_preview")
+  let items = document.querySelectorAll(".M_soon__item")
+  let colors = ["pink", "liliac", "lime", "peach"]
 
-  document.addEventListener('mousemove', (event) => {
+  document.addEventListener("mousemove", (event) => {
     preview.style.transform = `translate(${event.clientX}px, ${event.clientY}px)`
   })
 
   items.forEach((item, index) => {
-    item.addEventListener('mouseenter', () => {
+    item.addEventListener("mouseenter", () => {
       preview.className = `A_preview preview--active preview--${colors[index]}`
     })
 
-    item.addEventListener('mouseleave', () => {
-      preview.classList.remove('preview--active')
+    item.addEventListener("mouseleave", () => {
+      preview.classList.remove("preview--active")
     })
   })
 }
 
 //меняем цвета секций по скроллу
 function changeTheme() {
-  let sections = document.querySelectorAll('.O_theme')
+  let sections = document.querySelectorAll(".O_theme")
 
-  window.addEventListener('scroll', () => {
+  window.addEventListener("scroll", () => {
     let middle = window.innerHeight / 2
 
     sections.forEach((section) => {
       let rect = section.getBoundingClientRect()
 
       if (rect.top < middle && rect.bottom > middle) {
-        document.body.classList.remove('page--dark', 'page--pink')
+        document.body.classList.remove("page--dark", "page--pink")
 
-        if (section.classList.contains('O_theme--pink')) {
-          document.body.classList.add('page--pink')
+        if (section.classList.contains("O_theme--pink")) {
+          document.body.classList.add("page--pink")
         }
-        if (section.classList.contains('O_theme--dark')) {
-          document.body.classList.add('page--dark')
+        if (section.classList.contains("O_theme--dark")) {
+          document.body.classList.add("page--dark")
         }
       }
     })

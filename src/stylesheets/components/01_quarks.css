@@ -13,7 +13,7 @@
   right: 14px;
   height: 2px;
   border-radius: 2px;
-  background-color: var(--c-green);
+  background-color: var(--main);
   transition: transform 0.6s ease-out;
 }
 .Q_burger__line:first-child {
@@ -29,7 +29,7 @@
   transform: translateY(-4px) rotate(-45deg);
 }
 .Q_menu__index {
-  font-family: 'Unbounded', Arial, Helvetica;
+  font-family: "Unbounded", Arial, Helvetica;
   font-weight: 500;
 }
 .Q_hero__line {
@@ -176,4 +176,7 @@
 }
 .C_marquee__row:nth-of-type(2) .Q_marquee__item--accent {
   color: var(--c-cream);
+}
+
+@media screen and (max-width: 779px) {
 }

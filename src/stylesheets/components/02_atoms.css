@@ -42,7 +42,7 @@
   /* background-color: var(--c-pink); */
 }
 .A_button::before {
-  content: '';
+  content: "";
   width: 150%;
   height: 150%;
   position: absolute;
@@ -62,14 +62,16 @@
   display: none;
 }
 .A_header__burger {
-  position: relative;
+  position: fixed;
   width: 48px;
   height: 48px;
   border-radius: 50%;
-  border: 2px solid var(--c-green);
+  border: 2px solid var(--main);
   background-color: transparent;
   cursor: pointer;
   z-index: 110;
+  top: 10rem;
+  right: 10rem;
 }
 .A_menu__link {
   display: flex;
@@ -101,7 +103,7 @@
 .A_hero__title {
   line-height: 1;
   font-weight: 800;
-  font-family: 'Unbounded', Arial, Helvetica, sans-serif;
+  font-family: "Unbounded", Arial, Helvetica, sans-serif;
   font-size: clamp(64px, 17vw, 300px);
   margin: var(--gap) 0;
 }
@@ -113,12 +115,12 @@
 .A_hero__scroll {
   writing-mode: vertical-rl;
   font-size: 12rem;
-  color: var(--c-green);
+  color: var(--main);
   text-transform: uppercase;
   text-decoration: none;
 }
 .A_hero__scroll::after {
-  content: '→';
+  content: "→";
   animation: ping 2s ease-in infinite;
 }
 .A_hero__badge {
@@ -146,7 +148,7 @@
   margin-bottom: 18rem;
 }
 .A_form__field::after {
-  content: '';
+  content: "";
   position: absolute;
   left: 0;
   bottom: 0;
@@ -170,13 +172,13 @@
   font-weight: 600;
   line-height: 1.2;
   font-size: clamp(26px, 4vw, 68px);
-  font-family: 'Unbounded', Arial, Helvetica;
+  font-family: "Unbounded", Arial, Helvetica;
 }
 .A_about__title {
   font-weight: 600;
   line-height: 1.2;
   font-size: clamp(18px, 1.6vw, 24px);
-  font-family: 'Unbounded', Arial, Helvetica;
+  font-family: "Unbounded", Arial, Helvetica;
 }
 .A_about__text {
   opacity: 0.8;
@@ -187,7 +189,7 @@
   max-width: 80%;
   font-weight: 800;
   font-size: clamp(40px, 7vw, 120px);
-  font-family: 'Unbounded', Arial, Helvetica;
+  font-family: "Unbounded", Arial, Helvetica;
   line-height: 0.9;
 }
 .A_card__flower {
@@ -255,7 +257,7 @@
   font-weight: 700;
 }
 .A_soon__title {
-  font-family: 'Unbounded', Arial, Helvetica, sans-serif;
+  font-family: "Unbounded", Arial, Helvetica, sans-serif;
   font-weight: 600;
   font-size: clamp(20px, 2.6vw, 42px);
   line-height: 1.1;
@@ -280,7 +282,7 @@
   text-transform: uppercase;
 }
 .A_soon__status::before {
-  content: '';
+  content: "";
   width: 8rem;
   height: 8rem;
   border-radius: 100%;
@@ -315,7 +317,7 @@
   width: fit-content;
 }
 .A_footer__link::after {
-  content: '';
+  content: "";
   position: absolute;
   left: 0;
   bottom: -2rem;
@@ -356,7 +358,7 @@
 .A_footer__logo {
   line-height: 1;
   font-weight: 800;
-  font-family: 'Unbounded', Arial, Helvetica, sans-serif;
+  font-family: "Unbounded", Arial, Helvetica, sans-serif;
   font-size: max(32px, min(10vw, 200px));
   margin: max(16px, min(4vw, 56px)) 0;
   margin: var(--gap) 0;
@@ -364,5 +366,19 @@
 .A_about__number {
   font-weight: 800;
   font-size: clamp(56px, 7vw, 120px);
-  font-family: 'Unbounded', Arial, Helvetica;
+  font-family: "Unbounded", Arial, Helvetica;
+}
+
+@media screen and (max-width: 779px) {
+  .A_hero__text {
+    max-width: 100%;
+  }
+  .A_about__lead {
+    max-width: 96%;
+    font-size: max(36px, min(4vw, 68px));
+  }
+  .O_menu,
+  .A_header__burger {
+    display: flex;
+  }
 }

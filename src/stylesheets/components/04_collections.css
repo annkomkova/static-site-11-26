@@ -41,3 +41,12 @@
   flex-direction: column;
   gap: 6rem;
 }
+
+@media screen and (max-width: 779px) {
+  .C_about__list {
+    flex-direction: column;
+  }
+  .C_articles__soon {
+    margin: var(--gap) 0;
+  }
+}

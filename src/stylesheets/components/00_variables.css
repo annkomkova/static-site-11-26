@@ -32,7 +32,7 @@ html {
   scroll-behavior: smooth;
 }
 body {
-  font-family: 'PT Root UI', Arial, Helvetica, sans-serif;
+  font-family: "PT Root UI", Arial, Helvetica, sans-serif;
   font-size: 17rem;
   overflow-x: hidden;
 }
@@ -44,4 +44,10 @@ h3 {
 }
 .page--locked {
   overflow: hidden;
+}
+
+@media screen and (max-width: 779px) {
+  html {
+    font-size: calc(1vw / 6);
+  }
 }

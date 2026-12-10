@@ -60,3 +60,13 @@
 .M_soon__item:last-child {
   border-bottom: 1px solid var(--main);
 }
+
+@media screen and (max-width: 779px) {
+  .M_hero__bottom {
+    display: flex;
+    flex-direction: column;
+  }
+  .M_section__head {
+    margin-bottom: 40rem;
+  }
+}
